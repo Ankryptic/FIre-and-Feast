@@ -46,5 +46,6 @@ func shoot() -> void:
 	print(active_shooter.name)
 	
 	var ice_shard = ice_shard_scene.instantiate();
+	ice_shard.direction = sign(facing_towards)
 	add_child.call_deferred(ice_shard);
 	ice_shard.set_deferred("global_position", active_shooter.global_position);

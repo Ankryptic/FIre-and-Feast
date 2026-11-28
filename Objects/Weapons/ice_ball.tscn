@@ -31,7 +31,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"boom",
-"speed": 8.0
+"speed": 3.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -74,6 +74,7 @@ sprite_frames = SubResource("SpriteFrames_m4yu4")
 animation = &"boom"
 autoplay = "shoot"
 frame = 4
+frame_progress = 1.0
 
 [node name="Hitbox" type="Area2D" parent="IceShardBody" unique_id=1354180149]
 collision_layer = 64
