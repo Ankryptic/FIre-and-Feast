@@ -234,4 +234,6 @@ texture_under = SubResource("GradientTexture2D_vwdeq")
 texture_progress = SubResource("GradientTexture2D_fu5qe")
 texture_progress_offset = Vector2(0.5, 0.5)
 
+[node name="Projectiles" type="Node" parent="." unique_id=611211496]
+
 [connection signal="body_entered" from="PurpleSlimeBody/PlayerDetector" to="PurpleSlimeBody/PlayerDetector" method="_on_body_entered"]

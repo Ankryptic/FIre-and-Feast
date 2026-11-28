@@ -4,9 +4,9 @@ extends Node2D
 
 var ice_Shard_uid: String = "uid://eu458mhp0jav";
 
-
 @onready var right_shooter: Marker2D = $RightShooter
 @onready var left_shooter: Marker2D = $LeftShooter
+@onready var projectiles: Node = $"../Projectiles"
 
 
 var facing_towards: int  # Slime facing direction left or right
@@ -43,9 +43,7 @@ func shoot() -> void:
 		printerr("Active Shooter not found!");
 		return;
 	
-	print(active_shooter.name)
-	
 	var ice_shard = ice_shard_scene.instantiate();
 	ice_shard.direction = sign(facing_towards)
-	add_child.call_deferred(ice_shard);
+	projectiles.add_child.call_deferred(ice_shard);
 	ice_shard.set_deferred("global_position", active_shooter.global_position);

@@ -15,7 +15,6 @@ var stop_override: bool = false;
 
 
 func _ready() -> void:
-	print("Ice shard direction: ", direction)
 	visible_on_screen.visible = true
 
 
@@ -46,8 +45,6 @@ func boom() -> void:
 	flip_sprite();
 	
 	body.play("boom")
-	await body.animation_finished
-	queue_free();
 
 
 ## Animate when collide with wall or static objects
@@ -57,14 +54,12 @@ func collide_to_wall() -> void:
 	stop_override = true;
 	flip_sprite();
 	body.play("boom")
-	await body.animation_finished
-	queue_free();
-
-
-func _on_animated_sprite_2d_animation_finished() -> void:
-	if body.animation == 'boom':
-		queue_free()
 
 
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
 	queue_free()
+
+
+func _on_ice_shard_body_animation_finished() -> void:
+	if body.animation == 'boom':
+		queue_free()
