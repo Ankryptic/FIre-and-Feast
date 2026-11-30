@@ -3,7 +3,7 @@ extends Node2D
 
 ## This is IceShard script controls the direction, and spawn point of IceShard 
 
-@export var SPEED: float = 10.0
+@export var SPEED: float = 160.0
 @export var damage: int = 10
 
 var direction: int = 1

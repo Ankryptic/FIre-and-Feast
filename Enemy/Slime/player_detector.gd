@@ -3,6 +3,7 @@ extends Area2D
 ## Player Detector
 
 signal player_detected;
+signal player_escaped;
 
 @onready var coll_shape: CollisionShape2D = $CollisionShape2D
 
@@ -24,6 +25,7 @@ func _on_player_exited(body: Node2D) -> void:
 	if body.name != "Player":
 		return;
 	
+	player_escaped.emit();
 	owner.stop = false;
 
 

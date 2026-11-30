@@ -4,6 +4,7 @@ extends CharacterBody2D
 
 signal change_player_detector_direction(dir: int)
 signal player_detected;
+signal player_escaped;
 
 #region Onready variables
 @onready var body: AnimatedSprite2D = $PurpleSlimeBody
@@ -36,6 +37,7 @@ func _ready() -> void:
 	stat.updated_health.connect(update_heath_bar)
 	stat.dead.connect(play_dead)
 	player_detector.connect("player_detected", _emit_player_detected)
+	player_detector.connect("player_escaped", _emit_player_escaped)
 
 
 func _physics_process(delta: float) -> void:
@@ -106,3 +108,6 @@ func play_dead() -> void:
 
 func _emit_player_detected() -> void:
 	player_detected.emit();
+
+func _emit_player_escaped() -> void:
+	player_escaped.emit();

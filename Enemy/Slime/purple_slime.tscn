@@ -212,6 +212,12 @@ position = Vector2(-7, -6)
 rotation = -3.1415925
 gizmo_extents = 5.0
 
+[node name="Timer" type="Timer" parent="Shooter" unique_id=920495262]
+wait_time = 1.5
+one_shot = true
+
+[node name="Projectiles" type="Node" parent="." unique_id=611211496]
+
 [node name="PathDetectors" type="Node2D" parent="." unique_id=1043350099]
 
 [node name="WallDetector" type="RayCast2D" parent="PathDetectors" unique_id=795038654]
@@ -234,6 +240,5 @@ texture_under = SubResource("GradientTexture2D_vwdeq")
 texture_progress = SubResource("GradientTexture2D_fu5qe")
 texture_progress_offset = Vector2(0.5, 0.5)
 
-[node name="Projectiles" type="Node" parent="." unique_id=611211496]
-
 [connection signal="body_entered" from="PurpleSlimeBody/PlayerDetector" to="PurpleSlimeBody/PlayerDetector" method="_on_body_entered"]
+[connection signal="timeout" from="Shooter/Timer" to="Shooter" method="_on_timer_timeout"]

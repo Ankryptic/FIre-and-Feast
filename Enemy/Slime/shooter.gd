@@ -7,7 +7,7 @@ var ice_Shard_uid: String = "uid://eu458mhp0jav";
 @onready var right_shooter: Marker2D = $RightShooter
 @onready var left_shooter: Marker2D = $LeftShooter
 @onready var projectiles: Node = $"../Projectiles"
-
+@onready var timer: Timer = $Timer
 
 var facing_towards: int  # Slime facing direction left or right
 var active_shooter: Marker2D
@@ -17,7 +17,8 @@ var ice_shard_scene: PackedScene
 func _ready() -> void:
 	facing_towards = owner.direction
 	load_ice_shard_scene.call_deferred();
-	owner.connect("player_detected", shoot)
+	owner.connect("player_detected", start_shooting);
+	owner.connect("player_escaped", stop_shooting);
 
 
 func load_ice_shard_scene() -> void:
@@ -47,3 +48,15 @@ func shoot() -> void:
 	ice_shard.direction = sign(facing_towards)
 	projectiles.add_child.call_deferred(ice_shard);
 	ice_shard.set_deferred("global_position", active_shooter.global_position);
+
+func stop_shooting() -> void:
+	timer.stop()
+
+func start_shooting() -> void:
+	shoot()
+	timer.start()
+
+
+func _on_timer_timeout() -> void:
+	shoot()
+	timer.start()
