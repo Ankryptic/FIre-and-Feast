@@ -26,7 +26,9 @@ func _on_player_exited(body: Node2D) -> void:
 		return;
 	
 	player_escaped.emit();
-	owner.stop = false;
+	
+	if owner != null:
+		owner.stop = false
 
 
 func change_colllision_shape_direction(dir: int) -> void:

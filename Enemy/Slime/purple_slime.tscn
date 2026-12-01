@@ -14,6 +14,26 @@ script = ExtResource("2_f7nbo")
 max_health = 50
 metadata/_custom_type_script = "uid://cfv20hcyas01o"
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_klqsr"]
+atlas = ExtResource("1_t38nr")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l2s3e"]
+atlas = ExtResource("1_t38nr")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gmfh2"]
+atlas = ExtResource("1_t38nr")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x2u3o"]
+atlas = ExtResource("1_t38nr")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j5gbw"]
+atlas = ExtResource("1_t38nr")
+region = Rect2(48, 48, 24, 24)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_g2kqe"]
 atlas = ExtResource("1_t38nr")
 region = Rect2(0, 24, 24, 24)
@@ -68,6 +88,34 @@ region = Rect2(72, 24, 24, 24)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_rvmij"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_klqsr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l2s3e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gmfh2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x2u3o")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j5gbw")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_g2kqe")
@@ -152,6 +200,43 @@ gradient = SubResource("Gradient_f7nbo")
 width = 15
 height = 2
 
+[sub_resource type="Animation" id="Animation_wccy5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PurpleSlimeBody:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"hit"]
+}
+
+[sub_resource type="Animation" id="Animation_l2s3e"]
+resource_name = "damage"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PurpleSlimeBody:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"hit", &"walk"]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gmfh2"]
+_data = {
+&"RESET": SubResource("Animation_wccy5"),
+&"damage": SubResource("Animation_l2s3e")
+}
+
 [node name="PurpleSlime" type="CharacterBody2D" unique_id=1975431817]
 collision_layer = 4
 script = ExtResource("1_5xdvw")
@@ -160,10 +245,11 @@ stat = SubResource("Resource_cd240")
 [node name="PurpleSlimeBody" type="AnimatedSprite2D" parent="." unique_id=1163064836]
 position = Vector2(0, -12)
 sprite_frames = SubResource("SpriteFrames_rvmij")
-animation = &"walk"
+animation = &"hit"
 autoplay = "walk"
 
 [node name="PlayerDetector" type="Area2D" parent="PurpleSlimeBody" unique_id=1335962165]
+visible = false
 collision_layer = 0
 collision_mask = 2
 monitorable = false
@@ -175,6 +261,7 @@ shape = SubResource("RectangleShape2D_my5r8")
 debug_color = Color(0.7327416, 0.47198796, 3.85046e-07, 0.41960785)
 
 [node name="Hurtbox" type="Area2D" parent="PurpleSlimeBody" unique_id=1923899752]
+visible = false
 collision_layer = 128
 collision_mask = 16
 script = ExtResource("2_qq5dj")
@@ -186,6 +273,7 @@ shape = SubResource("RectangleShape2D_vkbwm")
 debug_color = Color(0, 0.64253855, 0.32132113, 0.41960785)
 
 [node name="EnemyHitBox" type="Area2D" parent="PurpleSlimeBody" unique_id=990344279]
+visible = false
 collision_layer = 64
 collision_mask = 8
 script = ExtResource("3_5xdvw")
@@ -197,10 +285,12 @@ shape = SubResource("RectangleShape2D_mgrxk")
 debug_color = Color(0.9982843, 0, 0.15714613, 0.41960785)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=369614305]
+visible = false
 position = Vector2(0, -5)
 shape = SubResource("CircleShape2D_vkbwm")
 
 [node name="Shooter" type="Node2D" parent="." unique_id=1894327492]
+visible = false
 script = ExtResource("7_wccy5")
 
 [node name="RightShooter" type="Marker2D" parent="Shooter" unique_id=455904424]
@@ -219,6 +309,7 @@ one_shot = true
 [node name="Projectiles" type="Node" parent="." unique_id=611211496]
 
 [node name="PathDetectors" type="Node2D" parent="." unique_id=1043350099]
+visible = false
 
 [node name="WallDetector" type="RayCast2D" parent="PathDetectors" unique_id=795038654]
 position = Vector2(0, -5)
@@ -239,6 +330,9 @@ rounded = true
 texture_under = SubResource("GradientTexture2D_vwdeq")
 texture_progress = SubResource("GradientTexture2D_fu5qe")
 texture_progress_offset = Vector2(0.5, 0.5)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=475339010]
+libraries/ = SubResource("AnimationLibrary_gmfh2")
 
 [connection signal="body_entered" from="PurpleSlimeBody/PlayerDetector" to="PurpleSlimeBody/PlayerDetector" method="_on_body_entered"]
 [connection signal="timeout" from="Shooter/Timer" to="Shooter" method="_on_timer_timeout"]

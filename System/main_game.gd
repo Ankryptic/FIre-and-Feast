@@ -1,7 +1,7 @@
 class_name MainGame
 extends Node
 
-# TODO: Add what to do after detecting the player
+# TODO: 
 # TODO: Add knockback and damage calculation in Player
 # TODO: Setup player in level 2
 

@@ -15,6 +15,7 @@ signal player_escaped;
 @onready var hurtbox: Hurtbox = $PurpleSlimeBody/Hurtbox
 @onready var enemy_hitbox: EnemyHitBox = $PurpleSlimeBody/EnemyHitBox
 @onready var player_detector: Area2D = $PurpleSlimeBody/PlayerDetector
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 #endregion
 
 #region Resource variables
@@ -81,8 +82,7 @@ func change_direction() -> void:
 func get_damage(hit_direction : int) -> void:
 	speed = 0.0
 	if stat.health != 0:
-		#animation_player.play('damage')
-		print("HealthDown")
+		animation_player.play("damage")
 	knock_back = 80 * hit_direction
 	await get_tree().create_timer(0.8).timeout
 	speed = 40.0
@@ -100,9 +100,9 @@ func play_dead() -> void:
 	isDead = true
 	speed = 0
 	velocity = Vector2.ZERO
-	#animation_player.stop()
+	animation_player.stop()
 	body.play("dead")
-	#await green_slime.animation_finished
+	await body.animation_finished
 	queue_free()
 
 

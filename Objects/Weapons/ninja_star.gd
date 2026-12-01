@@ -39,7 +39,9 @@ func play_animation() -> void:
 
 ## Animate when collides with Enemy
 func boom() -> void:
-	visible_on_screen.free()
+	if visible_on_screen != null:
+		visible_on_screen.free()
+	
 	stop = true
 	star.visible = false
 	play_animation()
