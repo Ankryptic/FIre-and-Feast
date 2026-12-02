@@ -10,10 +10,15 @@ func _ready() -> void:
 func update_hit_direction(dir: int) -> void:
 	hit_direction = dir
 
-func on_hitbox_entered(_area: Area2D) -> void:
+func on_hitbox_entered(area: Area2D) -> void:
 	#print('Got Hit -> ', _area.owner.name)
+	
+	var knockback: int = 0
+	
 	if owner.has_method("get_damage"):
-		owner.get_damage(hit_direction);
+		if owner.knock_back != null:
+			knockback = area.owner.knock_back
+		owner.get_damage(hit_direction, knockback);
 	
 	if owner.has_method("take_damage"):
-		owner.take_damage(_area.owner.damage)
+		owner.take_damage(area.owner.damage)

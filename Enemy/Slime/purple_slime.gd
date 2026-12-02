@@ -79,11 +79,11 @@ func change_direction() -> void:
 	body.flip_h = !body.flip_h
 
 ## Plays Hit Animation and Deal with Damage
-func get_damage(hit_direction : int) -> void:
+func get_damage(hit_direction : int , knockback: int) -> void:
 	speed = 0.0
 	if stat.health != 0:
 		animation_player.play("damage")
-	knock_back = 80 * hit_direction
+	knock_back = knockback * hit_direction
 	await get_tree().create_timer(0.8).timeout
 	speed = 40.0
 

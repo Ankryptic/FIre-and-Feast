@@ -5,6 +5,7 @@ extends Node2D
 
 @export var SPEED: float = 160.0
 @export var damage: int = 10
+@export var knock_back: int = 100
 
 var direction: int = 1
 var stop: bool = false

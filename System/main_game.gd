@@ -1,7 +1,7 @@
 class_name MainGame
 extends Node
 
-# TODO: 
+# TODO: Add get_damage( Hurtbox ) function in player
 # TODO: Add knockback and damage calculation in Player
 # TODO: Setup player in level 2
 

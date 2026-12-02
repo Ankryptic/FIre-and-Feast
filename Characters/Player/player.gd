@@ -9,7 +9,10 @@ signal coin_changed(amount: int)
 enum States {
 	IDLE,
 	WALK,
-	RUN
+	RUN,
+	HIT,
+	ROLL,
+	DEAD
 }
 #endregion
 
@@ -34,6 +37,8 @@ var player_state: States = States.IDLE
 var active_gravity: bool = true
 var coin_collection: Array = []
 var coin_value: int 
+var got_hit: bool = false;
+var knock_back: float = 0
 #endregion
 
 #region Onready variables
@@ -73,6 +78,7 @@ func _physics_process(delta: float) -> void:
 		handle_jump()
 		handle_animation(direction)
 	
+	knock_back = move_toward(knock_back, 0, 500 * delta)
 	manage_state()
 	move_and_slide()
 
@@ -97,7 +103,9 @@ func handle_movement(direction: float) -> void:
 			turn_to(false)
 		else:
 			turn_to()
-		velocity.x = direction * RUN_SPEED
+		velocity.x = direction * RUN_SPEED + knock_back
+	elif direction == 0 && knock_back != 0:
+		velocity.x = direction + knock_back
 	elif direction == 0:
 		velocity.x = move_toward(velocity.x, 0, RUN_SPEED)
 
@@ -107,9 +115,9 @@ func cutscene_movement_control() -> void:
 	if pause_movement:
 		return;
 	
-	if velocity.x == 0:
+	if velocity.x == 0 && !got_hit:
 		change_state(States.IDLE)
-	elif abs(velocity.x) > 0:
+	elif abs(velocity.x) > 0 && !got_hit:
 		change_state(States.RUN)
 		
 		if sign(velocity.x) == 1:
@@ -120,10 +128,11 @@ func cutscene_movement_control() -> void:
 
 func handle_animation(direction : float) -> void:
 	if is_on_floor():
-		if direction == 0:
-			change_state(States.IDLE)
-		else:
-			change_state(States.RUN)
+		if !got_hit:
+			if direction == 0:
+				change_state(States.IDLE)
+			else:
+				change_state(States.RUN)
 	else:
 		animated_sprite.play("Jump")
 
@@ -145,6 +154,12 @@ func manage_state() -> void:
 			animated_sprite.play("")
 		States.RUN:
 			animated_sprite.play("Run")
+		States.HIT:
+			animated_sprite.play("hit")
+		States.ROLL:
+			animated_sprite.play("roll")
+		States.DEAD:
+			animated_sprite.play("dead")
 
 
 func handle_projectile() -> void:
@@ -214,3 +229,14 @@ func _set_weapon_collection() -> void:
 func _emit_coin_Changed() -> void:
 	coin_value += 1
 	coin_changed.emit(coin_value)
+
+
+func get_damage(hit_direection: int, knockback: int) -> void:
+	knock_back = hit_direection * knockback;
+	
+	got_hit = true
+	change_state(States.HIT)
+	await animated_sprite.animation_finished
+	got_hit = false;
+	change_state(States.IDLE)
+	

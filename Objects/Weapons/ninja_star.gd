@@ -3,6 +3,7 @@ extends Node2D
 
 @export var direction: int = 1
 @export var speed: float = 120
+@export var knock_back: int = 100
 @export var damage: int = 5
 @export var rotation_speed: float = 10
 

@@ -62,15 +62,16 @@ func change_direction() -> void:
 	green_slime.flip_h = !green_slime.flip_h
 
 ## Plays Hit Animation and Deal with Damage
-func get_damage(hit_direction : int) -> void:
+func get_damage(hit_direction : int, knockback: int) -> void:
 	speed = 0.0
 	if stat.health != 0:
 		animation_player.play('damage')
-	knock_back = 100 * hit_direction
+	knock_back = knockback * hit_direction
 	await get_tree().create_timer(0.8).timeout
 	speed = 40.0
 
 
+## Register Health Status for Slime Heathbar
 func take_damage(amount: int) -> void:
 	stat.health -= amount
 
