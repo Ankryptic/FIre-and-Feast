@@ -239,4 +239,6 @@ func get_damage(hit_direection: int, knockback: int) -> void:
 	await animated_sprite.animation_finished
 	got_hit = false;
 	change_state(States.IDLE)
-	
+
+func take_damage(amount: int) -> void:
+	health_component.damage(amount);
