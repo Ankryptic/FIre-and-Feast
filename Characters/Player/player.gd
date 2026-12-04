@@ -39,6 +39,7 @@ var coin_collection: Array = []
 var coin_value: int 
 var got_hit: bool = false;
 var knock_back: float = 0
+var isdead: bool = false
 #endregion
 
 #region Onready variables
@@ -51,6 +52,7 @@ var knock_back: float = 0
 
 func _ready() -> void:
 	set_camera_limit()
+	health_component.died.connect(play_dead)
 	coin_value = SaveLoad.save_data.coin_collected.size();
 	#print("Coin Value: ", coin_value);
 
@@ -64,6 +66,10 @@ func _process(_delta: float) -> void:
  
 
 func _physics_process(delta: float) -> void:
+	
+	if isdead:
+		return;
+	
 	# Add the gravity.
 	add_gravity(delta)
 	
@@ -128,7 +134,7 @@ func cutscene_movement_control() -> void:
 
 func handle_animation(direction : float) -> void:
 	if is_on_floor():
-		if !got_hit:
+		if !got_hit:    # Pause other animation other than hit and dead
 			if direction == 0:
 				change_state(States.IDLE)
 			else:
@@ -240,5 +246,14 @@ func get_damage(hit_direection: int, knockback: int) -> void:
 	got_hit = false;
 	change_state(States.IDLE)
 
+
 func take_damage(amount: int) -> void:
 	health_component.damage(amount);
+
+
+func play_dead() -> void:
+	got_hit = true;
+	change_state(States.DEAD)
+	await animated_sprite.animation_finished
+	isdead = true;
+	get_tree().reload_current_scene()

@@ -1,8 +1,8 @@
 class_name MainGame
 extends Node
 
-# TODO: Add get_damage( Hurtbox ) function in player
-# TODO: Add knockback and damage calculation in Player
+# TODO: Add player roll animation
+# TODO: Add player dead animation
 # TODO: Setup player in level 2
 
 signal health_Changed(curr_health: float, max_health: float)

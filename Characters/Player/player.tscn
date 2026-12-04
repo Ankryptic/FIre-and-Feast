@@ -316,7 +316,7 @@ health_component = NodePath("HealthComponent")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=848707448]
 position = Vector2(0, -12)
 sprite_frames = SubResource("SpriteFrames_ivevv")
-animation = &"hit"
+animation = &"dead"
 autoplay = "Idle"
 
 [node name="Hurtbox" type="Area2D" parent="AnimatedSprite2D" unique_id=329031927]
