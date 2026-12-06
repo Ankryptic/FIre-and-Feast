@@ -22,6 +22,7 @@ func _set_static_collision() -> void:
 	static_Col.disabled = true if isNormal else false
 
 func appear() -> void:
+	print("Appearing!!")
 	visible = true
 	portal.play("default")
 	await portal.animation_finished

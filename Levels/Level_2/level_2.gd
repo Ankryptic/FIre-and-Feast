@@ -1,11 +1,12 @@
 extends Node2D
 
 # Level 2 Script
+@onready var spawn_points: Node = $SpawnPoints
 
 func _ready() -> void:
-	pass # Replace with function body.
+	spawn_points.load_entry_portal();
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass

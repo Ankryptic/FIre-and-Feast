@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cj1mbklt0ojhk" path="res://Asset/sprites/world_tileset.png" id="1_pqqg8"]
 [ext_resource type="PackedScene" uid="uid://0rreg5ms61uu" path="res://Objects/Platform/platform.tscn" id="3_0srwa"]
 [ext_resource type="Script" uid="uid://bs61siobp33sl" path="res://Levels/Level_2/environment.gd" id="3_ne1b7"]
+[ext_resource type="Script" uid="uid://bg3ll5attlkhv" path="res://Levels/Level_2/spawn_points.gd" id="5_7jfe3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pqqg8"]
 texture = ExtResource("1_pqqg8")
@@ -328,6 +329,7 @@ zoom = Vector2(10, 10)
 position = Vector2(1224, 709)
 
 [node name="SpawnPoints" type="Node" parent="." unique_id=611169710]
+script = ExtResource("5_7jfe3")
 
 [node name="EntryPortalSP" type="Marker2D" parent="SpawnPoints" unique_id=526542246]
 position = Vector2(27, 700)
