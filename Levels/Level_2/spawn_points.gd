@@ -31,4 +31,6 @@ func load_entry_portal() -> void:
 	var portal := portal_Scene.instantiate();
 	add_child(portal);
 	portal.global_position = entry_portal_sp.global_position;
+	portal.z_index = 5;
+	portal.auto_dissapp = false
 	portal.appear();
