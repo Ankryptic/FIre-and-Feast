@@ -5,6 +5,10 @@
 [ext_resource type="PackedScene" uid="uid://0rreg5ms61uu" path="res://Objects/Platform/platform.tscn" id="3_0srwa"]
 [ext_resource type="Script" uid="uid://bs61siobp33sl" path="res://Levels/Level_2/environment.gd" id="3_ne1b7"]
 [ext_resource type="Script" uid="uid://bg3ll5attlkhv" path="res://Levels/Level_2/spawn_points.gd" id="5_7jfe3"]
+[ext_resource type="PackedScene" uid="uid://df704no4naf64" path="res://Enemy/Slime/purple_slime.tscn" id="5_i42ti"]
+[ext_resource type="Script" uid="uid://cfv20hcyas01o" path="res://MyResources/stats.gd" id="6_eskua"]
+[ext_resource type="PackedScene" uid="uid://f5xfsd6qghe" path="res://Objects/Coin/coin.tscn" id="7_eskua"]
+[ext_resource type="PackedScene" uid="uid://dstexb5jd2g0m" path="res://Objects/checkpoints/check_points.tscn" id="8_80bhs"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pqqg8"]
 texture = ExtResource("1_pqqg8")
@@ -298,6 +302,42 @@ physics_layer_0/collision_layer = 0
 physics_layer_0/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_ilhis")
 
+[sub_resource type="Resource" id="Resource_80bhs"]
+resource_local_to_scene = true
+script = ExtResource("6_eskua")
+max_health = 50
+metadata/_custom_type_script = "uid://cfv20hcyas01o"
+
+[sub_resource type="Resource" id="Resource_jy8j1"]
+resource_local_to_scene = true
+script = ExtResource("6_eskua")
+max_health = 50
+metadata/_custom_type_script = "uid://cfv20hcyas01o"
+
+[sub_resource type="Resource" id="Resource_l5wlt"]
+resource_local_to_scene = true
+script = ExtResource("6_eskua")
+max_health = 50
+metadata/_custom_type_script = "uid://cfv20hcyas01o"
+
+[sub_resource type="Resource" id="Resource_2l37n"]
+resource_local_to_scene = true
+script = ExtResource("6_eskua")
+max_health = 50
+metadata/_custom_type_script = "uid://cfv20hcyas01o"
+
+[sub_resource type="Resource" id="Resource_7u710"]
+resource_local_to_scene = true
+script = ExtResource("6_eskua")
+max_health = 50
+metadata/_custom_type_script = "uid://cfv20hcyas01o"
+
+[sub_resource type="Resource" id="Resource_01qpe"]
+resource_local_to_scene = true
+script = ExtResource("6_eskua")
+max_health = 50
+metadata/_custom_type_script = "uid://cfv20hcyas01o"
+
 [node name="level_2" type="Node2D" unique_id=1170642374]
 script = ExtResource("1_0qv2m")
 
@@ -330,10 +370,121 @@ zoom = Vector2(10, 10)
 [node name="Platform" parent="Platforms" unique_id=1246961967 instance=ExtResource("3_0srwa")]
 position = Vector2(1224, 709)
 
+[node name="EnemyContainer" type="Node" parent="." unique_id=1596640528]
+
+[node name="PurpleSlime" parent="EnemyContainer" unique_id=1975431817 instance=ExtResource("5_i42ti")]
+position = Vector2(434, 799)
+stat = SubResource("Resource_80bhs")
+
+[node name="PurpleSlime2" parent="EnemyContainer" unique_id=1654037657 instance=ExtResource("5_i42ti")]
+position = Vector2(999, 737)
+stat = SubResource("Resource_jy8j1")
+
+[node name="PurpleSlime3" parent="EnemyContainer" unique_id=255796515 instance=ExtResource("5_i42ti")]
+position = Vector2(1531, 671)
+stat = SubResource("Resource_l5wlt")
+
+[node name="PurpleSlime4" parent="EnemyContainer" unique_id=552144335 instance=ExtResource("5_i42ti")]
+position = Vector2(1894, 702)
+stat = SubResource("Resource_2l37n")
+
+[node name="PurpleSlime5" parent="EnemyContainer" unique_id=1697416799 instance=ExtResource("5_i42ti")]
+position = Vector2(1927, 542)
+stat = SubResource("Resource_7u710")
+
+[node name="PurpleSlime6" parent="EnemyContainer" unique_id=568536227 instance=ExtResource("5_i42ti")]
+position = Vector2(2122, 430)
+stat = SubResource("Resource_01qpe")
+
+[node name="CoinContainer" type="Node" parent="." unique_id=109042309]
+
+[node name="Coin" parent="CoinContainer" unique_id=142113737 instance=ExtResource("7_eskua")]
+position = Vector2(199, 710)
+
+[node name="Coin2" parent="CoinContainer" unique_id=82238508 instance=ExtResource("7_eskua")]
+position = Vector2(337, 759)
+
+[node name="Coin3" parent="CoinContainer" unique_id=1321049349 instance=ExtResource("7_eskua")]
+position = Vector2(402, 790)
+
+[node name="Coin4" parent="CoinContainer" unique_id=594799760 instance=ExtResource("7_eskua")]
+position = Vector2(537, 791)
+
+[node name="Coin5" parent="CoinContainer" unique_id=351580507 instance=ExtResource("7_eskua")]
+position = Vector2(465, 695)
+
+[node name="Coin6" parent="CoinContainer" unique_id=685054470 instance=ExtResource("7_eskua")]
+position = Vector2(632, 758)
+
+[node name="Coin7" parent="CoinContainer" unique_id=278498964 instance=ExtResource("7_eskua")]
+position = Vector2(833, 757)
+
+[node name="Coin8" parent="CoinContainer" unique_id=1538000708 instance=ExtResource("7_eskua")]
+position = Vector2(937, 727)
+
+[node name="Coin9" parent="CoinContainer" unique_id=703430291 instance=ExtResource("7_eskua")]
+position = Vector2(1105, 727)
+
+[node name="Coin10" parent="CoinContainer" unique_id=937663383 instance=ExtResource("7_eskua")]
+position = Vector2(1295, 567)
+
+[node name="Coin11" parent="CoinContainer" unique_id=1966573171 instance=ExtResource("7_eskua")]
+position = Vector2(1402, 597)
+
+[node name="Coin12" parent="CoinContainer" unique_id=910641347 instance=ExtResource("7_eskua")]
+position = Vector2(1497, 661)
+
+[node name="Coin13" parent="CoinContainer" unique_id=140566560 instance=ExtResource("7_eskua")]
+position = Vector2(1639, 662)
+
+[node name="Coin14" parent="CoinContainer" unique_id=102935099 instance=ExtResource("7_eskua")]
+position = Vector2(1789, 663)
+
+[node name="Coin15" parent="CoinContainer" unique_id=575119289 instance=ExtResource("7_eskua")]
+position = Vector2(2008, 693)
+
+[node name="Coin16" parent="CoinContainer" unique_id=332865186 instance=ExtResource("7_eskua")]
+position = Vector2(2160, 630)
+
+[node name="Coin17" parent="CoinContainer" unique_id=1221651118 instance=ExtResource("7_eskua")]
+position = Vector2(2016, 535)
+
+[node name="Coin18" parent="CoinContainer" unique_id=1605190670 instance=ExtResource("7_eskua")]
+position = Vector2(1840, 503)
+
+[node name="Coin19" parent="CoinContainer" unique_id=399683863 instance=ExtResource("7_eskua")]
+position = Vector2(1975, 406)
+
+[node name="Coin20" parent="CoinContainer" unique_id=2134989085 instance=ExtResource("7_eskua")]
+position = Vector2(2162, 421)
+
+[node name="Coin21" parent="CoinContainer" unique_id=426850507 instance=ExtResource("7_eskua")]
+position = Vector2(2379, 406)
+
+[node name="Checkpoints" type="Node" parent="." unique_id=1047207960]
+
+[node name="CheckPoints" parent="Checkpoints" unique_id=1725670912 instance=ExtResource("8_80bhs")]
+position = Vector2(608, 759)
+
+[node name="CheckPoints2" parent="Checkpoints" unique_id=1328865109 instance=ExtResource("8_80bhs")]
+position = Vector2(1161, 696)
+
+[node name="CheckPoints3" parent="Checkpoints" unique_id=1967134080 instance=ExtResource("8_80bhs")]
+position = Vector2(1715, 667)
+
+[node name="CheckPoints4" parent="Checkpoints" unique_id=434301669 instance=ExtResource("8_80bhs")]
+position = Vector2(2113, 633)
+
+[node name="CheckPoints5" parent="Checkpoints" unique_id=1912715454 instance=ExtResource("8_80bhs")]
+position = Vector2(1856, 505)
+
 [node name="SpawnPoints" type="Node" parent="." unique_id=611169710]
 script = ExtResource("5_7jfe3")
 
 [node name="EntryPortalSP" type="Marker2D" parent="SpawnPoints" unique_id=526542246]
 position = Vector2(27, 721)
+
+[node name="PlayerSP" type="Marker2D" parent="SpawnPoints" unique_id=1076305808]
+position = Vector2(31, 721)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1397667970]
