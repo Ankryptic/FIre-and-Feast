@@ -132,6 +132,9 @@ func set_player_in_level() -> void:
 		print("Player Not Found!")
 		return;
 	
+	if player.get_parent() != null:
+		return
+	
 	entity_root.add_child(player)
 
 
