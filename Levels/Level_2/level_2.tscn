@@ -305,12 +305,6 @@ sources/0 = SubResource("TileSetAtlasSource_ilhis")
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_vkbwm"]
 
-[sub_resource type="Resource" id="Resource_80bhs"]
-resource_local_to_scene = true
-script = ExtResource("6_eskua")
-max_health = 50
-metadata/_custom_type_script = "uid://cfv20hcyas01o"
-
 [sub_resource type="Resource" id="Resource_jy8j1"]
 resource_local_to_scene = true
 script = ExtResource("6_eskua")
@@ -336,6 +330,12 @@ max_health = 50
 metadata/_custom_type_script = "uid://cfv20hcyas01o"
 
 [sub_resource type="Resource" id="Resource_01qpe"]
+resource_local_to_scene = true
+script = ExtResource("6_eskua")
+max_health = 50
+metadata/_custom_type_script = "uid://cfv20hcyas01o"
+
+[sub_resource type="Resource" id="Resource_xsrd2"]
 resource_local_to_scene = true
 script = ExtResource("6_eskua")
 max_health = 50
@@ -385,27 +385,27 @@ position = Vector2(1224, 709)
 
 [node name="PurpleSlime" parent="EnemyContainer" unique_id=1975431817 instance=ExtResource("5_i42ti")]
 position = Vector2(434, 799)
-stat = SubResource("Resource_80bhs")
+stat = SubResource("Resource_jy8j1")
 
 [node name="PurpleSlime2" parent="EnemyContainer" unique_id=1654037657 instance=ExtResource("5_i42ti")]
 position = Vector2(999, 737)
-stat = SubResource("Resource_jy8j1")
+stat = SubResource("Resource_l5wlt")
 
 [node name="PurpleSlime3" parent="EnemyContainer" unique_id=255796515 instance=ExtResource("5_i42ti")]
 position = Vector2(1531, 671)
-stat = SubResource("Resource_l5wlt")
+stat = SubResource("Resource_2l37n")
 
 [node name="PurpleSlime4" parent="EnemyContainer" unique_id=552144335 instance=ExtResource("5_i42ti")]
 position = Vector2(1894, 702)
-stat = SubResource("Resource_2l37n")
+stat = SubResource("Resource_7u710")
 
 [node name="PurpleSlime5" parent="EnemyContainer" unique_id=1697416799 instance=ExtResource("5_i42ti")]
 position = Vector2(1927, 542)
-stat = SubResource("Resource_7u710")
+stat = SubResource("Resource_01qpe")
 
 [node name="PurpleSlime6" parent="EnemyContainer" unique_id=568536227 instance=ExtResource("5_i42ti")]
 position = Vector2(2122, 430)
-stat = SubResource("Resource_01qpe")
+stat = SubResource("Resource_xsrd2")
 
 [node name="CoinContainer" type="Node" parent="." unique_id=109042309]
 

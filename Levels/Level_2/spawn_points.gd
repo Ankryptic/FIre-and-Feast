@@ -8,12 +8,13 @@ extends Node
 var portal_uid: String = 'uid://c34yyw0lmmfud';
 var portal_Scene: PackedScene;
 var parent: Node2D
+var player: Player
 
 func _ready() -> void:
-	load_packed_scenes()
 	parent = get_parent()
+	parent.set_player.connect(set_player_ref);
 	
-	parent.set_player.connect(set_player_in_level);
+	load_packed_scenes()
 
 
 func load_packed_scenes() -> void:
@@ -39,7 +40,20 @@ func load_entry_portal() -> void:
 	portal.z_index = 5;
 	portal.auto_dissapp = false
 	portal.appear();
-
-
-func set_player_in_level(player: Player) -> void:
+	
+	if player == null:
+		printerr("Player not found!!");
+		return;
+	
 	player.global_position = player_sp.global_position
+	
+	var timer = get_tree().create_timer(2);
+	
+	await timer.timeout
+	print("TIMEOUT!!")
+	var tween = create_tween();
+	tween.tween_property(player, 'modulate:a', 1, 0.5)
+
+
+func set_player_ref(player_ref: Player) -> void:
+	player = player_ref

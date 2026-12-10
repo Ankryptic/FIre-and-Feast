@@ -5,8 +5,11 @@ extends Node2D
 signal set_player(player: Player)
 
 @onready var spawn_points: Node = $SpawnPoints
+var player: Player
 
 func _ready() -> void:
+	player = SceneManager.player
+	_set_player(player)
 	spawn_points.load_entry_portal();
 
 
