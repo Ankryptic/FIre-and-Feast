@@ -4,12 +4,21 @@ extends Node
 
 @onready var camera_2d: Camera2D = $Camera2D
 
+const LEFT_L: int = 5;   ## Left camera limit
+const RIGHT_L: int = 2575; ## Right camera limit
+const TOP_L: int = 90;  ## Top camera Limit
+const BOTTOM_L: int = 1000; ## Bottom camera limit 
+
 func _ready() -> void:
 	set_camera_limit()
-	pass
+
 
 func set_camera_limit() -> void:
-	camera_2d.set_limit(SIDE_LEFT, 5);
-	camera_2d.set_limit(SIDE_RIGHT, 2575)
-	camera_2d.set_limit(SIDE_TOP, 90)
-	camera_2d.set_limit(SIDE_BOTTOM, 1000)
+	camera_2d.set_limit(SIDE_LEFT, LEFT_L);
+	camera_2d.set_limit(SIDE_RIGHT, RIGHT_L)
+	camera_2d.set_limit(SIDE_TOP, TOP_L)
+	camera_2d.set_limit(SIDE_BOTTOM, BOTTOM_L)
+
+
+func level_camera_activate(value: bool = true) -> void:
+	camera_2d.enabled = value;

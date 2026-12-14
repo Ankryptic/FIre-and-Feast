@@ -3,6 +3,7 @@ extends Node
 # Level 2 spawn points script
 
 @onready var entry_portal_sp: Marker2D = $EntryPortalSP
+@onready var env: Node = $"../Environment"
 @onready var player_sp: Marker2D = $PlayerSP
 
 var portal_uid: String = 'uid://c34yyw0lmmfud';
@@ -46,6 +47,8 @@ func load_entry_portal() -> void:
 		return;
 	
 	player.global_position = player_sp.global_position
+	player.activate_camera();
+	set_player_camera_limit();
 	
 	var timer = get_tree().create_timer(2);
 	
@@ -57,3 +60,16 @@ func load_entry_portal() -> void:
 
 func set_player_ref(player_ref: Player) -> void:
 	player = player_ref
+
+
+func set_player_camera_limit() -> void:
+	var left: int = env.LEFT_L;
+	var right: int = env.RIGHT_L;
+	var top: int = env.TOP_L;
+	var bottom: int = env.BOTTOM_L;
+	
+	if left == null or right == null or top == null or bottom == null:
+		printerr("Camera Limit not found in LEVEL 2 ENV!!");
+		return
+	
+	player.set_camera_limit(left, right, top, bottom);

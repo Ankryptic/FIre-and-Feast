@@ -200,10 +200,11 @@ func activate_camera(status: bool = true) -> void:
 		push_error("Camera not found ", camera_2d)
 
 
-func set_camera_limit() -> void:
-	camera_2d.limit_left = -250
-	camera_2d.limit_bottom = 200
-	camera_2d.limit_right = 2236
+func set_camera_limit(left := -250, right := 2236, top := 90, bottom := 200) -> void:
+	camera_2d.limit_left = left
+	camera_2d.limit_right = right
+	camera_2d.limit_top = top
+	camera_2d.limit_bottom = bottom
 
 ## Get the Player saved data
 func _get_player_location_from_file() -> void:
