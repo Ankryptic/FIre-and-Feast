@@ -5,6 +5,7 @@ extends Node
 @onready var entry_portal_sp: Marker2D = $EntryPortalSP
 @onready var env: Node = $"../Environment"
 @onready var player_sp: Marker2D = $PlayerSP
+@onready var animation_player: AnimationPlayer = $"../AnimationPlayer"
 
 var portal_uid: String = 'uid://c34yyw0lmmfud';
 var portal_Scene: PackedScene;
@@ -47,7 +48,6 @@ func load_entry_portal() -> void:
 		return;
 	
 	player.global_position = player_sp.global_position
-	player.activate_camera();
 	set_player_camera_limit();
 	
 	var timer = get_tree().create_timer(2);
@@ -56,6 +56,8 @@ func load_entry_portal() -> void:
 	print("TIMEOUT!!")
 	var tween = create_tween();
 	tween.tween_property(player, 'modulate:a', 1, 0.5)
+	await tween.finished
+	animation_player.play("level_camera_zoom_out")
 
 
 func set_player_ref(player_ref: Player) -> void:
