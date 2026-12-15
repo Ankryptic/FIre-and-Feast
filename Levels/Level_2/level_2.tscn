@@ -412,6 +412,7 @@ script = ExtResource("3_ne1b7")
 [node name="Camera2D" type="Camera2D" parent="Environment" unique_id=1332752187]
 position = Vector2(99, 693)
 zoom = Vector2(10, 10)
+position_smoothing_enabled = true
 
 [node name="Platforms" type="Node" parent="." unique_id=246913452]
 

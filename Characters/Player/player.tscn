@@ -312,6 +312,7 @@ script = ExtResource("1_y8w33")
 camera_2d = NodePath("Camera2D")
 PlayerStat = ExtResource("2_xa75v")
 health_component = NodePath("HealthComponent")
+metadata/_edit_lock_ = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=848707448]
 position = Vector2(0, -12)

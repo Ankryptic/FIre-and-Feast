@@ -63,7 +63,6 @@ func _process(_delta: float) -> void:
 	
 	if Input.is_action_just_pressed("take_damage"):
 		health_component.damage(10)
- 
 
 func _physics_process(delta: float) -> void:
 	
@@ -198,13 +197,18 @@ func activate_camera(status: bool = true) -> void:
 		camera_2d.enabled = status
 	else:
 		push_error("Camera not found ", camera_2d)
+	
+	if camera_2d.enabled:
+		print("Player Camera Loc: ", camera_2d.global_position)
+		print("Player Loc: ", self.global_position)
 
 
-func set_camera_limit(left := -250, right := 2236, top := 90, bottom := 200) -> void:
+func set_camera_limit(left := -250, right := 2236, top := -700, bottom := 200) -> void:
 	camera_2d.limit_left = left
 	camera_2d.limit_right = right
 	camera_2d.limit_top = top
 	camera_2d.limit_bottom = bottom
+
 
 ## Get the Player saved data
 func _get_player_location_from_file() -> void:

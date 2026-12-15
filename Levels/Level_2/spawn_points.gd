@@ -53,11 +53,16 @@ func load_entry_portal() -> void:
 	var timer = get_tree().create_timer(2);
 	
 	await timer.timeout
-	print("TIMEOUT!!")
 	var tween = create_tween();
 	tween.tween_property(player, 'modulate:a', 1, 0.5)
+	
 	await tween.finished
 	animation_player.play("level_camera_zoom_out")
+	
+	await animation_player.animation_finished
+	print("Camera Animation Finished.")
+	env.level_camera_activate(false);
+	player.activate_camera();
 
 
 func set_player_ref(player_ref: Player) -> void:

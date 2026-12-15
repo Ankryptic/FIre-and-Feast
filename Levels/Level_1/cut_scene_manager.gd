@@ -300,6 +300,7 @@ func scene_9() -> void:
 func skip_cutscene() -> void:
 	girl.queue_free()
 	camera_switch_to(cam, false)
+	player.set_camera_limit()
 	player.activate_camera()
 	player._get_player_location_from_file()
 	player.modulate.a = 1
