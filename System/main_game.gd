@@ -132,8 +132,6 @@ func set_player_in_level() -> void:
 		print("Player Not Found!")
 		return;
 	
-	player.modulate.a = 0
-	
 	if player.get_parent() != null:
 		return
 	

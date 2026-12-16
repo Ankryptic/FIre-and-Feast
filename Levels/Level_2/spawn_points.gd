@@ -47,6 +47,7 @@ func load_entry_portal() -> void:
 		printerr("Player not found!!");
 		return;
 	
+	player.modulate.a = 0;
 	player.global_position = player_sp.global_position
 	set_player_camera_limit();
 	

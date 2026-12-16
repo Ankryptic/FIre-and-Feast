@@ -64,6 +64,7 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("take_damage"):
 		health_component.damage(10)
 
+
 func _physics_process(delta: float) -> void:
 	
 	if isdead:
