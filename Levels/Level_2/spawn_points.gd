@@ -47,6 +47,7 @@ func load_entry_portal() -> void:
 		printerr("Player not found!!");
 		return;
 	
+	player.activate_camera(false);
 	player.modulate.a = 0;
 	player.global_position = player_sp.global_position
 	set_player_camera_limit();
@@ -61,7 +62,6 @@ func load_entry_portal() -> void:
 	animation_player.play("level_camera_zoom_out")
 	
 	await animation_player.animation_finished
-	print("Camera Animation Finished.")
 	env.level_camera_activate(false);
 	player.activate_camera();
 

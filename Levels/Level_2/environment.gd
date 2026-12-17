@@ -18,8 +18,6 @@ func set_camera_limit() -> void:
 	camera_2d.set_limit(SIDE_RIGHT, RIGHT_L)
 	camera_2d.set_limit(SIDE_TOP, TOP_L)
 	camera_2d.set_limit(SIDE_BOTTOM, BOTTOM_L)
-	
-	print("Level Camera Loc: ", camera_2d.global_position);
 
 
 func level_camera_activate(value: bool = true) -> void:
