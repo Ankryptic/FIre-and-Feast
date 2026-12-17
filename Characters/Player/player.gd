@@ -51,7 +51,6 @@ var isdead: bool = false
 #endregion
 
 func _ready() -> void:
-	set_camera_limit()
 	health_component.died.connect(play_dead)
 	coin_value = SaveLoad.save_data.coin_collected.size();
 	#print("Coin Value: ", coin_value);
@@ -200,8 +199,10 @@ func activate_camera(status: bool = true) -> void:
 		push_error("Camera not found ", camera_2d)
 	
 	if camera_2d.enabled:
-		print("Player Camera Loc: ", camera_2d.global_position)
-		print("Player Loc: ", self.global_position)
+		#camera_2d.global_position = Vector2(99.0, 693.0);
+		#print("Player Camera Loc: ", camera_2d.global_position)
+		#print("Player Loc: ", self.global_position)
+		pass
 
 
 func set_camera_limit(left := -250, right := 2236, top := -700, bottom := 200) -> void:
