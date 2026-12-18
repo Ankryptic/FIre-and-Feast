@@ -147,6 +147,8 @@ columns = 5
 [node name="WeaponSlot1" type="Button" parent="WeaponCon" unique_id=602657903]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
+mouse_filter = 2
+mouse_behavior_recursive = 1
 theme_override_styles/pressed = SubResource("StyleBoxFlat_knsg7")
 toggle_mode = true
 button_mask = 0
@@ -157,6 +159,8 @@ script = ExtResource("5_tn3kb")
 [node name="WeaponSlot2" type="Button" parent="WeaponCon" unique_id=366134522]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
+mouse_filter = 2
+mouse_behavior_recursive = 1
 theme_override_styles/pressed = SubResource("StyleBoxFlat_knsg7")
 toggle_mode = true
 button_mask = 0
