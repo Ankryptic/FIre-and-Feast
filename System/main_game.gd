@@ -2,7 +2,7 @@ class_name MainGame
 extends Node
 
 # TODO: Add player roll animation
-# TODO:
+# TODO: Fix Player hurt bug
 # TODO: Setup player in level 2
 
 signal health_Changed(curr_health: float, max_health: float)

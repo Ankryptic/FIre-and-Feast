@@ -40,6 +40,9 @@ var coin_value: int
 var got_hit: bool = false;
 var knock_back: float = 0
 var isdead: bool = false
+var roll_timer: float = 0;
+var roll_interval: float = 25;
+var roll_direction: String = ""
 #endregion
 
 #region Onready variables
@@ -79,6 +82,7 @@ func _physics_process(delta: float) -> void:
 	elif !in_cutscene:
 		var direction := Input.get_axis("move_left", "move_right")
 		
+		handle_roll(delta)
 		handle_movement(direction)
 		handle_jump()
 		handle_animation(direction)
@@ -108,11 +112,31 @@ func handle_movement(direction: float) -> void:
 			turn_to(false)
 		else:
 			turn_to()
+		
 		velocity.x = direction * RUN_SPEED + knock_back
 	elif direction == 0 && knock_back != 0:
 		velocity.x = direction + knock_back
 	elif direction == 0:
 		velocity.x = move_toward(velocity.x, 0, RUN_SPEED)
+
+
+func handle_roll(delta: float) -> void:
+	roll_timer -= delta;
+	
+	if Input.is_action_just_pressed("move_left"):
+		if roll_direction == "left" and roll_timer > 0:
+			print("Play Roll Animation -> Left");
+		else:
+			print(roll_direction)
+			roll_direction = "left";
+			roll_timer = roll_interval
+	
+	elif Input.is_action_just_pressed("move_right"):
+		if roll_direction == "right" and roll_timer > 0:
+			print("Play Roll Animation -> Right")
+		else:
+			roll_direction = "right";
+			roll_timer = roll_interval;
 
 
 ## Control Movement by cutscene
