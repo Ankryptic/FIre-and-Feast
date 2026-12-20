@@ -43,6 +43,7 @@ var isdead: bool = false
 var roll_timer: float = 0;
 var roll_interval: float = 25;
 var roll_direction: String = ""
+var hold_other_animation: bool = false
 #endregion
 
 #region Onready variables
@@ -86,7 +87,10 @@ func _physics_process(delta: float) -> void:
 		handle_movement(direction)
 		handle_jump()
 		handle_animation(direction)
-	
+		
+		if hold_other_animation:
+			check_animation_hold()
+		
 	knock_back = move_toward(knock_back, 0, 500 * delta)
 	manage_state()
 	move_and_slide()
@@ -125,18 +129,24 @@ func handle_roll(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("move_left"):
 		if roll_direction == "left" and roll_timer > 0:
-			print("Play Roll Animation -> Left");
+			hold_other_animation = true
+			play_roll_animation(roll_direction)
 		else:
-			print(roll_direction)
 			roll_direction = "left";
 			roll_timer = roll_interval
 	
 	elif Input.is_action_just_pressed("move_right"):
 		if roll_direction == "right" and roll_timer > 0:
-			print("Play Roll Animation -> Right")
+			hold_other_animation = true;
+			play_roll_animation(roll_direction)
 		else:
 			roll_direction = "right";
 			roll_timer = roll_interval;
+
+
+func play_roll_animation(direction: String) ->  void:
+	print("Playing roll animation --> ", direction)
+	change_state(States.ROLL)
 
 
 ## Control Movement by cutscene
@@ -157,13 +167,18 @@ func cutscene_movement_control() -> void:
 
 func handle_animation(direction : float) -> void:
 	if is_on_floor():
-		if !got_hit:    # Pause other animation other than hit and dead
+		if !got_hit and !hold_other_animation:    # Pause other animation other than hit and dead
 			if direction == 0:
 				change_state(States.IDLE)
 			else:
 				change_state(States.RUN)
 	else:
 		animated_sprite.play("Jump")
+
+## Check for the animation that pauses the other animation. Like Roll_animation
+func check_animation_hold() -> void:
+	await animated_sprite.animation_finished
+	hold_other_animation = false
 
 
 ## Changes the Player current State
@@ -178,14 +193,17 @@ func change_state(next_state: States ) -> void:
 func manage_state() -> void:
 	match player_state:
 		States.IDLE:
+			#print("IDLE")
 			animated_sprite.play("Idle")
 		States.WALK:
 			animated_sprite.play("")
 		States.RUN:
+			#print("RUN")
 			animated_sprite.play("Run")
 		States.HIT:
 			animated_sprite.play("hit")
 		States.ROLL:
+			print("Rolling")
 			animated_sprite.play("roll")
 		States.DEAD:
 			animated_sprite.play("dead")
@@ -221,12 +239,6 @@ func activate_camera(status: bool = true) -> void:
 		camera_2d.enabled = status
 	else:
 		push_error("Camera not found ", camera_2d)
-	
-	if camera_2d.enabled:
-		#camera_2d.global_position = Vector2(99.0, 693.0);
-		#print("Player Camera Loc: ", camera_2d.global_position)
-		#print("Player Loc: ", self.global_position)
-		pass
 
 
 func set_camera_limit(left := -250, right := 2236, top := -700, bottom := 200) -> void:
