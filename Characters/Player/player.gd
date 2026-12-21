@@ -43,6 +43,7 @@ var isdead: bool = false
 var roll_timer: float = 0;
 var roll_interval: float = 25;
 var roll_direction: String = ""
+var roll_distance : float = 20
 var hold_other_animation: bool = false
 #endregion
 
@@ -145,7 +146,14 @@ func handle_roll(delta: float) -> void:
 
 
 func play_roll_animation(direction: String) ->  void:
-	print("Playing roll animation --> ", direction)
+	#print("Playing roll animation --> ", direction)
+	if direction == "left":
+		if sign(roll_distance) == 1:
+			roll_distance *= -1
+	elif direction == "right":
+		if sign(roll_distance) == -1:
+			roll_distance *= -1
+	
 	change_state(States.ROLL)
 
 
@@ -175,8 +183,10 @@ func handle_animation(direction : float) -> void:
 	else:
 		animated_sprite.play("Jump")
 
+
 ## Check for the animation that pauses the other animation. Like Roll_animation
 func check_animation_hold() -> void:
+	global_position.x = move_toward(global_position.x, global_position.x + roll_distance, 1)
 	await animated_sprite.animation_finished
 	hold_other_animation = false
 
@@ -193,17 +203,14 @@ func change_state(next_state: States ) -> void:
 func manage_state() -> void:
 	match player_state:
 		States.IDLE:
-			#print("IDLE")
 			animated_sprite.play("Idle")
 		States.WALK:
 			animated_sprite.play("")
 		States.RUN:
-			#print("RUN")
 			animated_sprite.play("Run")
 		States.HIT:
 			animated_sprite.play("hit")
 		States.ROLL:
-			print("Rolling")
 			animated_sprite.play("roll")
 		States.DEAD:
 			animated_sprite.play("dead")

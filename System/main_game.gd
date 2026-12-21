@@ -1,7 +1,7 @@
 class_name MainGame
 extends Node
 
-# TODO: Add player roll animation
+# TODO: Add player roll distance
 # TODO: Fix Player hurt bug
 # TODO: Setup player in level 2
 

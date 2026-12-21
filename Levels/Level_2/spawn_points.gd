@@ -49,6 +49,7 @@ func load_entry_portal() -> void:
 	
 	player.activate_camera(false);
 	player.modulate.a = 0;
+	player.in_cutscene = true
 	player.global_position = player_sp.global_position
 	set_player_camera_limit();
 	
@@ -64,6 +65,7 @@ func load_entry_portal() -> void:
 	await animation_player.animation_finished
 	env.level_camera_activate(false);
 	player.activate_camera();
+	player.in_cutscene = false;
 
 
 func set_player_ref(player_ref: Player) -> void:
