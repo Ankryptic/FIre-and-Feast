@@ -50,7 +50,7 @@ func boom() -> void:
 
 ## Animate when collide with wall or static objects
 func collide_to_wall() -> void:
-	print("Collide to wall")
+	#print("Collide to wall")
 	stop = true;
 	stop_override = true;
 	flip_sprite();

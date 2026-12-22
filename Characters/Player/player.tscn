@@ -317,7 +317,7 @@ metadata/_edit_lock_ = true
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=848707448]
 position = Vector2(0, -12)
 sprite_frames = SubResource("SpriteFrames_ivevv")
-animation = &"dead"
+animation = &"Jump"
 autoplay = "Idle"
 
 [node name="Hurtbox" type="Area2D" parent="AnimatedSprite2D" unique_id=329031927]

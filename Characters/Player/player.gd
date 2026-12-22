@@ -12,7 +12,8 @@ enum States {
 	RUN,
 	HIT,
 	ROLL,
-	DEAD
+	DEAD,
+	JUMP
 }
 #endregion
 
@@ -41,7 +42,7 @@ var got_hit: bool = false;
 var knock_back: float = 0
 var isdead: bool = false
 var roll_timer: float = 0;
-var roll_interval: float = 25;
+var roll_interval: float = 0.5;
 var roll_direction: String = ""
 var roll_distance : float = 20
 var hold_other_animation: bool = false
@@ -107,6 +108,7 @@ func add_gravity(delta: float) -> void:
 
 func handle_jump() -> void:
 	if Input.is_action_just_pressed("jump") and is_on_floor(): 
+		change_state(States.JUMP);
 		velocity.y = JUMP_VELOCITY
 
 
@@ -125,6 +127,7 @@ func handle_movement(direction: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, RUN_SPEED)
 
 
+## Manage Player Roll Input
 func handle_roll(delta: float) -> void:
 	roll_timer -= delta;
 	
@@ -181,7 +184,7 @@ func handle_animation(direction : float) -> void:
 			else:
 				change_state(States.RUN)
 	else:
-		animated_sprite.play("Jump")
+		change_state(States.JUMP);
 
 
 ## Check for the animation that pauses the other animation. Like Roll_animation
@@ -214,6 +217,8 @@ func manage_state() -> void:
 			animated_sprite.play("roll")
 		States.DEAD:
 			animated_sprite.play("dead")
+		States.JUMP:
+			animated_sprite.play("Jump");
 
 
 func handle_projectile() -> void:

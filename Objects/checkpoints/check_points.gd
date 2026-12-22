@@ -1,6 +1,8 @@
 class_name Checkpoint
 extends Area2D
 
+signal checkpoint_hit
+
 @onready var collision: CollisionShape2D = $CollisionShape2D
 
 func _ready() -> void:
@@ -9,6 +11,8 @@ func _ready() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if not body.is_in_group("player_group"):
 		return
+	
+	checkpoint_hit.emit()
 	
 	# Avoid resave after respawn
 	if SaveLoad.is_data_exist():

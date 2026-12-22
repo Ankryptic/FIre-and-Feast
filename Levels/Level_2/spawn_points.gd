@@ -11,10 +11,12 @@ var portal_uid: String = 'uid://c34yyw0lmmfud';
 var portal_Scene: PackedScene;
 var parent: Node2D
 var player: Player
+var checkpoint_hit: bool = false
 
 func _ready() -> void:
 	parent = get_parent()
 	parent.set_player.connect(set_player_ref);
+	parent.trigger_checkpoint_hit.connect(on_checkpoint_flag);
 	
 	load_packed_scenes()
 
@@ -60,6 +62,7 @@ func load_entry_portal() -> void:
 	tween.tween_property(player, 'modulate:a', 1, 0.5)
 	
 	await tween.finished
+	portal.dissappear();
 	animation_player.play("level_camera_zoom_out")
 	
 	await animation_player.animation_finished
@@ -83,3 +86,15 @@ func set_player_camera_limit() -> void:
 		return
 	
 	player.set_camera_limit(left, right, top, bottom);
+
+
+## Connected to Checkpoints Component
+func on_checkpoint_flag() -> void:
+	checkpoint_hit = true
+
+
+func load_checkpoint() -> void:
+	player._get_player_location_from_file();
+	set_player_camera_limit();
+	env.level_camera_activate(false);
+	player.activate_camera();
