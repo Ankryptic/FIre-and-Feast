@@ -23,8 +23,7 @@ func _ready() -> void:
 
 func check_for_checkpoint() -> void:
 	var checkpoint = SaveLoad.save_data.current_checkpoint
-	
-	if checkpoint == null:
+	if checkpoint.is_empty():
 		return;
 	
 	checkpoint_hit = true;

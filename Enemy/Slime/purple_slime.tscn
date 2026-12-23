@@ -238,6 +238,7 @@ _data = {
 }
 
 [node name="PurpleSlime" type="CharacterBody2D" unique_id=1975431817]
+z_index = 50
 collision_layer = 4
 script = ExtResource("1_5xdvw")
 stat = SubResource("Resource_cd240")
