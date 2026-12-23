@@ -8,7 +8,8 @@ func _on_body_entered(body: Node2D) -> void:
 	#GlobalManager.score = 0
 	timer.start()
 	body.get_node("CollisionShape2D").queue_free()
-	
+	if body.has_method("restore_health"):
+		body.restore_health();
 
 func _on_timer_timeout() -> void:
 	get_tree().reload_current_scene()

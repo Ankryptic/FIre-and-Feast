@@ -311,4 +311,13 @@ func play_dead() -> void:
 	change_state(States.DEAD)
 	await animated_sprite.animation_finished
 	isdead = true;
+	restore_health()
 	get_tree().reload_current_scene()
+
+## Restore Players full health after dying
+func restore_health() -> void:
+	SaveLoad.save_data.player_health = {
+		"current_health": health_component.max_health,
+		"max_health": health_component.max_health
+	}
+	SaveLoad._save_game();
