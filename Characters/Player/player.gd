@@ -310,9 +310,13 @@ func play_dead() -> void:
 	got_hit = true;
 	change_state(States.DEAD)
 	await animated_sprite.animation_finished
+	
+	if not is_inside_tree():
+		return;
+	
 	isdead = true;
 	restore_health()
-	get_tree().reload_current_scene()
+	SceneManager.reload_current_scene();
 
 ## Restore Players full health after dying
 func restore_health() -> void:

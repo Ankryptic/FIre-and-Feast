@@ -1,9 +1,9 @@
 class_name MainGame
 extends Node
 
-# TODO: Add player roll distance
+# TODO: fix platform moving level 2
 # TODO: Fix Player hurt bug
-# TODO: Setup player in level 2
+# TODO: Level 2 -> Level 3
 
 signal health_Changed(curr_health: float, max_health: float)
 signal coin_changed(amount: int)
