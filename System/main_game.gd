@@ -160,6 +160,7 @@ func update_player_coin_value() -> void:
 		printerr("No Player Found");
 	
 	var coins: int = SaveLoad.save_data.coin_value
+	print("MainGame: ", coins);
 	
 	player.coin_value = coins
 	coin_changed.emit(coins)

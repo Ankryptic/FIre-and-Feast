@@ -58,8 +58,7 @@ var hold_other_animation: bool = false
 
 func _ready() -> void:
 	health_component.died.connect(play_dead)
-	coin_value = SaveLoad.save_data.coin_collected.size();
-	#print("Coin Value: ", coin_value);
+	print("Coin Value: ", coin_value);
 
 
 func _process(_delta: float) -> void:
