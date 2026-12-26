@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://nmkvqknlvw61"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vkbwm"]
+size = Vector2(48, 9)
+
+[node name="StaticPlatform" type="Sprite2D" unique_id=910028272]
+region_rect = Rect2(0, 16, 48, 9)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2057447314]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=380790551]
+shape = SubResource("RectangleShape2D_vkbwm")
+one_way_collision = true

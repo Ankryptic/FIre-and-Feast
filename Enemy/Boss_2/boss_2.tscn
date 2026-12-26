@@ -213,7 +213,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walk",
-"speed": 5.0
+"speed": 6.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vkbwm"]
@@ -226,9 +226,9 @@ height = 18.0
 position = Vector2(0, -12)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_my5r8")
-animation = &"idle"
+animation = &"attack_1"
 autoplay = "idle"
-frame_progress = 0.61722034
+frame_progress = 0.19988002
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=652175314]
 position = Vector2(0, -9)

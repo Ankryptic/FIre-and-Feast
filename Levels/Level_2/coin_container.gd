@@ -19,5 +19,4 @@ func check_for_collected_coins() -> void:
 	
 	for child in children:
 		if coins.has(child.name):
-			print("Matched");
 			child.queue_free();

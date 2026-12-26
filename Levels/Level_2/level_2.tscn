@@ -8,9 +8,12 @@
 [ext_resource type="Script" uid="uid://bg3ll5attlkhv" path="res://Levels/Level_2/spawn_points.gd" id="5_7jfe3"]
 [ext_resource type="PackedScene" uid="uid://df704no4naf64" path="res://Enemy/Slime/purple_slime.tscn" id="5_i42ti"]
 [ext_resource type="Script" uid="uid://cfv20hcyas01o" path="res://MyResources/stats.gd" id="6_eskua"]
+[ext_resource type="PackedScene" uid="uid://nmkvqknlvw61" path="res://Objects/Platform/static_platform.tscn" id="7_01qpe"]
+[ext_resource type="Texture2D" uid="uid://bvqyohnbq8vqp" path="res://Asset/sprites/platforms.png" id="7_7u710"]
 [ext_resource type="PackedScene" uid="uid://f5xfsd6qghe" path="res://Objects/Coin/coin.tscn" id="7_eskua"]
 [ext_resource type="PackedScene" uid="uid://dstexb5jd2g0m" path="res://Objects/checkpoints/check_points.tscn" id="8_80bhs"]
 [ext_resource type="Script" uid="uid://dnw3dm84nvfvd" path="res://Levels/Level_2/coin_container.gd" id="8_l5wlt"]
+[ext_resource type="PackedScene" uid="uid://xbil3sfsbwc1" path="res://Enemy/Boss_2/boss_2.tscn" id="12_2l37n"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pqqg8"]
 texture = ExtResource("1_pqqg8")
@@ -306,18 +309,6 @@ sources/0 = SubResource("TileSetAtlasSource_ilhis")
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_vkbwm"]
 
-[sub_resource type="Resource" id="Resource_jy8j1"]
-resource_local_to_scene = true
-script = ExtResource("6_eskua")
-max_health = 50
-metadata/_custom_type_script = "uid://cfv20hcyas01o"
-
-[sub_resource type="Resource" id="Resource_l5wlt"]
-resource_local_to_scene = true
-script = ExtResource("6_eskua")
-max_health = 50
-metadata/_custom_type_script = "uid://cfv20hcyas01o"
-
 [sub_resource type="Resource" id="Resource_2l37n"]
 resource_local_to_scene = true
 script = ExtResource("6_eskua")
@@ -337,6 +328,18 @@ max_health = 50
 metadata/_custom_type_script = "uid://cfv20hcyas01o"
 
 [sub_resource type="Resource" id="Resource_xsrd2"]
+resource_local_to_scene = true
+script = ExtResource("6_eskua")
+max_health = 50
+metadata/_custom_type_script = "uid://cfv20hcyas01o"
+
+[sub_resource type="Resource" id="Resource_rqddw"]
+resource_local_to_scene = true
+script = ExtResource("6_eskua")
+max_health = 50
+metadata/_custom_type_script = "uid://cfv20hcyas01o"
+
+[sub_resource type="Resource" id="Resource_jhvf3"]
 resource_local_to_scene = true
 script = ExtResource("6_eskua")
 max_health = 50
@@ -445,36 +448,57 @@ position = Vector2(99, 693)
 zoom = Vector2(10, 10)
 position_smoothing_enabled = true
 
+[node name="Entitiy" type="Node" parent="." unique_id=1903046395]
+
+[node name="Boss2" parent="Entitiy" unique_id=783777014 instance=ExtResource("12_2l37n")]
+z_index = 50
+position = Vector2(2287, 415)
+
 [node name="Platforms" type="Node" parent="." unique_id=246913452]
 
 [node name="Platform" parent="Platforms" unique_id=1246961967 instance=ExtResource("3_0srwa")]
 position = Vector2(1224, 709)
 
+[node name="StaticPlatform" parent="Platforms" unique_id=910028272 instance=ExtResource("7_01qpe")]
+position = Vector2(2109, 596)
+texture = ExtResource("7_7u710")
+region_enabled = true
+
+[node name="StaticPlatform2" parent="Platforms" unique_id=943189821 instance=ExtResource("7_01qpe")]
+position = Vector2(1801, 471)
+texture = ExtResource("7_7u710")
+region_enabled = true
+
+[node name="StaticPlatform3" parent="Platforms" unique_id=194171001 instance=ExtResource("7_01qpe")]
+position = Vector2(1852, 441)
+texture = ExtResource("7_7u710")
+region_enabled = true
+
 [node name="EnemyContainer" type="Node" parent="." unique_id=1596640528]
 
 [node name="PurpleSlime" parent="EnemyContainer" unique_id=1975431817 instance=ExtResource("5_i42ti")]
 position = Vector2(434, 799)
-stat = SubResource("Resource_jy8j1")
+stat = SubResource("Resource_2l37n")
 
 [node name="PurpleSlime2" parent="EnemyContainer" unique_id=1654037657 instance=ExtResource("5_i42ti")]
 position = Vector2(999, 737)
-stat = SubResource("Resource_l5wlt")
+stat = SubResource("Resource_7u710")
 
 [node name="PurpleSlime3" parent="EnemyContainer" unique_id=255796515 instance=ExtResource("5_i42ti")]
 position = Vector2(1531, 671)
-stat = SubResource("Resource_2l37n")
+stat = SubResource("Resource_01qpe")
 
 [node name="PurpleSlime4" parent="EnemyContainer" unique_id=552144335 instance=ExtResource("5_i42ti")]
 position = Vector2(1894, 702)
-stat = SubResource("Resource_7u710")
+stat = SubResource("Resource_xsrd2")
 
 [node name="PurpleSlime5" parent="EnemyContainer" unique_id=1697416799 instance=ExtResource("5_i42ti")]
 position = Vector2(1927, 542)
-stat = SubResource("Resource_01qpe")
+stat = SubResource("Resource_rqddw")
 
 [node name="PurpleSlime6" parent="EnemyContainer" unique_id=568536227 instance=ExtResource("5_i42ti")]
 position = Vector2(2122, 430)
-stat = SubResource("Resource_xsrd2")
+stat = SubResource("Resource_jhvf3")
 
 [node name="CoinContainer" type="Node" parent="." unique_id=109042309]
 script = ExtResource("8_l5wlt")
