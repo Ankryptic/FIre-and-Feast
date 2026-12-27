@@ -6,12 +6,17 @@ extends Node
 @onready var env: Node = $"../Environment"
 @onready var player_sp: Marker2D = $PlayerSP
 @onready var animation_player: AnimationPlayer = $"../AnimationPlayer"
+@onready var boss_sp_1: Marker2D = $BossSP1
+@onready var boss_sp_2: Marker2D = $BossSP2
+@onready var detector: Area2D = $Detector
+
 
 var portal_uid: String = 'uid://c34yyw0lmmfud';
 var portal_Scene: PackedScene;
 var parent: Node2D
 var player: Player
 var checkpoint_hit: bool = false
+var sp_arr: Array[Marker2D]
 
 func _ready() -> void:
 	parent = get_parent()
@@ -19,6 +24,8 @@ func _ready() -> void:
 	parent.trigger_checkpoint_hit.connect(on_checkpoint_flag);
 	
 	load_packed_scenes()
+	detector.target_detected.connect(spawn_boss);
+	sp_arr = [boss_sp_1, boss_sp_2];
 
 
 func load_packed_scenes() -> void:
@@ -98,3 +105,7 @@ func load_checkpoint() -> void:
 	set_player_camera_limit();
 	env.level_camera_activate(false);
 	player.activate_camera();
+
+
+func spawn_boss() -> void:
+	print("Spawning Boss")

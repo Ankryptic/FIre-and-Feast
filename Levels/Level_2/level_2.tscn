@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://f5xfsd6qghe" path="res://Objects/Coin/coin.tscn" id="7_eskua"]
 [ext_resource type="PackedScene" uid="uid://dstexb5jd2g0m" path="res://Objects/checkpoints/check_points.tscn" id="8_80bhs"]
 [ext_resource type="Script" uid="uid://dnw3dm84nvfvd" path="res://Levels/Level_2/coin_container.gd" id="8_l5wlt"]
-[ext_resource type="PackedScene" uid="uid://xbil3sfsbwc1" path="res://Enemy/Boss_2/boss_2.tscn" id="12_2l37n"]
+[ext_resource type="PackedScene" uid="uid://bgrrq4g8n86oe" path="res://Objects/Detector/detector.tscn" id="14_01qpe"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pqqg8"]
 texture = ExtResource("1_pqqg8")
@@ -309,18 +309,6 @@ sources/0 = SubResource("TileSetAtlasSource_ilhis")
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_vkbwm"]
 
-[sub_resource type="Resource" id="Resource_2l37n"]
-resource_local_to_scene = true
-script = ExtResource("6_eskua")
-max_health = 50
-metadata/_custom_type_script = "uid://cfv20hcyas01o"
-
-[sub_resource type="Resource" id="Resource_7u710"]
-resource_local_to_scene = true
-script = ExtResource("6_eskua")
-max_health = 50
-metadata/_custom_type_script = "uid://cfv20hcyas01o"
-
 [sub_resource type="Resource" id="Resource_01qpe"]
 resource_local_to_scene = true
 script = ExtResource("6_eskua")
@@ -340,6 +328,18 @@ max_health = 50
 metadata/_custom_type_script = "uid://cfv20hcyas01o"
 
 [sub_resource type="Resource" id="Resource_jhvf3"]
+resource_local_to_scene = true
+script = ExtResource("6_eskua")
+max_health = 50
+metadata/_custom_type_script = "uid://cfv20hcyas01o"
+
+[sub_resource type="Resource" id="Resource_kclre"]
+resource_local_to_scene = true
+script = ExtResource("6_eskua")
+max_health = 50
+metadata/_custom_type_script = "uid://cfv20hcyas01o"
+
+[sub_resource type="Resource" id="Resource_5anv2"]
 resource_local_to_scene = true
 script = ExtResource("6_eskua")
 max_health = 50
@@ -450,10 +450,6 @@ position_smoothing_enabled = true
 
 [node name="Entitiy" type="Node" parent="." unique_id=1903046395]
 
-[node name="Boss2" parent="Entitiy" unique_id=783777014 instance=ExtResource("12_2l37n")]
-z_index = 50
-position = Vector2(2287, 415)
-
 [node name="Platforms" type="Node" parent="." unique_id=246913452]
 
 [node name="Platform" parent="Platforms" unique_id=1246961967 instance=ExtResource("3_0srwa")]
@@ -478,27 +474,27 @@ region_enabled = true
 
 [node name="PurpleSlime" parent="EnemyContainer" unique_id=1975431817 instance=ExtResource("5_i42ti")]
 position = Vector2(434, 799)
-stat = SubResource("Resource_2l37n")
+stat = SubResource("Resource_01qpe")
 
 [node name="PurpleSlime2" parent="EnemyContainer" unique_id=1654037657 instance=ExtResource("5_i42ti")]
 position = Vector2(999, 737)
-stat = SubResource("Resource_7u710")
+stat = SubResource("Resource_xsrd2")
 
 [node name="PurpleSlime3" parent="EnemyContainer" unique_id=255796515 instance=ExtResource("5_i42ti")]
 position = Vector2(1531, 671)
-stat = SubResource("Resource_01qpe")
+stat = SubResource("Resource_rqddw")
 
 [node name="PurpleSlime4" parent="EnemyContainer" unique_id=552144335 instance=ExtResource("5_i42ti")]
 position = Vector2(1894, 702)
-stat = SubResource("Resource_xsrd2")
+stat = SubResource("Resource_jhvf3")
 
 [node name="PurpleSlime5" parent="EnemyContainer" unique_id=1697416799 instance=ExtResource("5_i42ti")]
 position = Vector2(1927, 542)
-stat = SubResource("Resource_rqddw")
+stat = SubResource("Resource_kclre")
 
 [node name="PurpleSlime6" parent="EnemyContainer" unique_id=568536227 instance=ExtResource("5_i42ti")]
 position = Vector2(2122, 430)
-stat = SubResource("Resource_jhvf3")
+stat = SubResource("Resource_5anv2")
 
 [node name="CoinContainer" type="Node" parent="." unique_id=109042309]
 script = ExtResource("8_l5wlt")
@@ -591,6 +587,15 @@ position = Vector2(27, 721)
 
 [node name="PlayerSP" type="Marker2D" parent="SpawnPoints" unique_id=1076305808]
 position = Vector2(31, 721)
+
+[node name="BossSP1" type="Marker2D" parent="SpawnPoints" unique_id=1127482161]
+position = Vector2(2433, 385)
+
+[node name="BossSP2" type="Marker2D" parent="SpawnPoints" unique_id=1431397121]
+position = Vector2(2225, 387)
+
+[node name="Detector" parent="SpawnPoints" unique_id=429896343 instance=ExtResource("14_01qpe")]
+position = Vector2(2322, 419)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1397667970]
 libraries/ = SubResource("AnimationLibrary_2l37n")

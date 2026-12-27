@@ -58,7 +58,6 @@ var hold_other_animation: bool = false
 
 func _ready() -> void:
 	health_component.died.connect(play_dead)
-	print("Coin Value: ", coin_value);
 
 
 func _process(_delta: float) -> void:

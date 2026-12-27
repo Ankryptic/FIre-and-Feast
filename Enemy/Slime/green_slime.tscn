@@ -162,7 +162,7 @@ height = 2
 
 [node name="GreenSlime" type="CharacterBody2D" unique_id=2121952271]
 collision_layer = 4
-collision_mask = 19
+collision_mask = 275
 script = ExtResource("1_arbwv")
 stat = SubResource("Resource_mgqwm")
 
