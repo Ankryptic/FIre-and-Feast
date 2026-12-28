@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://c8ye0hwbx3yft" path="res://MyResources/Stats.tres" id="2_xa75v"]
 [ext_resource type="Script" uid="uid://buxcorahp6qbc" path="res://Components/health_component.gd" id="4_bqsbk"]
 [ext_resource type="Script" uid="uid://bef6fd5blxnmc" path="res://MyResources/hurtbox.gd" id="4_osktb"]
+[ext_resource type="Script" uid="uid://hststialxkkl" path="res://Characters/Player/camera_2d.gd" id="5_7vev3"]
 [ext_resource type="Script" uid="uid://6ihqfyqfu6mg" path="res://Components/weapon_component.gd" id="5_xf5fp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kelma"]
@@ -350,6 +351,7 @@ unique_name_in_owner = true
 position = Vector2(0, -40)
 enabled = false
 zoom = Vector2(5, 5)
+script = ExtResource("5_7vev3")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1938830132]
 script = ExtResource("4_bqsbk")

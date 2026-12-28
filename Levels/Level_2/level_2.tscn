@@ -371,6 +371,21 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector2(1224, 709)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Environment/Camera2D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(99, 693)]
+}
+
+[sub_resource type="Animation" id="Animation_2wq6v"]
+resource_name = "focus_mode"
 
 [sub_resource type="Animation" id="Animation_l5wlt"]
 resource_name = "level_camera_zoom_out"
@@ -386,6 +401,18 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(10, 10), Vector2(5, 5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Environment/Camera2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(99, 693)]
 }
 
 [sub_resource type="Animation" id="Animation_rqddw"]
@@ -408,6 +435,7 @@ tracks/0/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_2l37n"]
 _data = {
 &"RESET": SubResource("Animation_jy8j1"),
+&"focus_mode": SubResource("Animation_2wq6v"),
 &"level_camera_zoom_out": SubResource("Animation_l5wlt"),
 &"platform_movement": SubResource("Animation_rqddw")
 }

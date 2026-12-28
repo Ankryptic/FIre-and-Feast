@@ -108,4 +108,13 @@ func load_checkpoint() -> void:
 
 
 func spawn_boss() -> void:
+	# TODO : Pause Player ( Block all Input for some seconds )
+	# TODO : player camera zoom-in
+	# TODO : Spawn Bosses
+	# TODO : Player camera zoom-out
+	
+	player.velocity.x = 0;
+	player.in_cutscene = true;
+	
+	player.camera_2d.change_zoom(7);
 	print("Spawning Boss")

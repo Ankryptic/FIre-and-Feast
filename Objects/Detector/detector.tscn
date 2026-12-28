@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://coyukwo5fanre" path="res://Objects/Detector/detector.gd" id="1_rosd4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vkbwm"]
-size = Vector2(37, 126)
+size = Vector2(10, 126)
 
 [node name="Detector" type="Area2D" unique_id=429896343]
 collision_layer = 256
@@ -11,6 +11,6 @@ collision_mask = 6
 script = ExtResource("1_rosd4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=460284379]
-position = Vector2(-0.5, -63)
+position = Vector2(0, -63)
 shape = SubResource("RectangleShape2D_vkbwm")
 debug_color = Color(0.37853578, 0.4756902, 1, 0.41960785)
