@@ -9,8 +9,11 @@ extends Node
 @onready var boss_sp_1: Marker2D = $BossSP1
 @onready var boss_sp_2: Marker2D = $BossSP2
 @onready var detector: Area2D = $Detector
+@onready var entity: Node = $"../Entity"
 
 
+var boss_uid: String = 'uid://xbil3sfsbwc1';
+var boss_scene: PackedScene
 var portal_uid: String = 'uid://c34yyw0lmmfud';
 var portal_Scene: PackedScene;
 var parent: Node2D
@@ -24,12 +27,21 @@ func _ready() -> void:
 	parent.trigger_checkpoint_hit.connect(on_checkpoint_flag);
 	
 	load_packed_scenes()
-	detector.target_detected.connect(spawn_boss);
+	detector.target_detected.connect(boss_fight);
 	sp_arr = [boss_sp_1, boss_sp_2];
 
 
 func load_packed_scenes() -> void:
-	load_portal_scene()
+	load_portal_scene();
+	load_boss_scene();
+
+
+func load_boss_scene() -> void:
+	if boss_uid == "":
+		printerr("Boss 2 UID not found!!!");
+		return
+	
+	boss_scene = ResourceLoader.load(boss_uid, "PackedScene") as PackedScene;
 
 
 func load_portal_scene() -> void:
@@ -107,7 +119,7 @@ func load_checkpoint() -> void:
 	player.activate_camera();
 
 
-func spawn_boss() -> void:
+func boss_fight() -> void:
 	# TODO : Pause Player ( Block all Input for some seconds )
 	# TODO : player camera zoom-in
 	# TODO : Spawn Bosses
@@ -117,4 +129,18 @@ func spawn_boss() -> void:
 	player.in_cutscene = true;
 	
 	player.camera_2d.change_zoom(7);
-	print("Spawning Boss")
+	
+	await get_tree().create_timer(1.0).timeout
+	
+	if boss_scene == null:
+		printerr("Boss 2 Scene not found!!!");
+		return
+	
+	spawn_boss();
+
+
+func spawn_boss() -> void:
+	for sp in sp_arr:
+		var boss = boss_scene.instantiate();
+		entity.add_child(boss);
+		boss.global_position = sp.global_position;

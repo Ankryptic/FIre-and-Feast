@@ -476,7 +476,7 @@ position = Vector2(99, 693)
 zoom = Vector2(10, 10)
 position_smoothing_enabled = true
 
-[node name="Entitiy" type="Node" parent="." unique_id=1903046395]
+[node name="Entity" type="Node" parent="." unique_id=1903046395]
 
 [node name="Platforms" type="Node" parent="." unique_id=246913452]
 
@@ -617,13 +617,13 @@ position = Vector2(27, 721)
 position = Vector2(31, 721)
 
 [node name="BossSP1" type="Marker2D" parent="SpawnPoints" unique_id=1127482161]
-position = Vector2(2433, 385)
+position = Vector2(2415, 386)
 
 [node name="BossSP2" type="Marker2D" parent="SpawnPoints" unique_id=1431397121]
-position = Vector2(2225, 387)
+position = Vector2(2231, 387)
 
 [node name="Detector" parent="SpawnPoints" unique_id=429896343 instance=ExtResource("14_01qpe")]
-position = Vector2(2322, 419)
+position = Vector2(2319, 420)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1397667970]
 libraries/ = SubResource("AnimationLibrary_2l37n")
